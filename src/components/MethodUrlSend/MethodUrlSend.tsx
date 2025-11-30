@@ -6,10 +6,11 @@ interface HeaderProps {
     setMethod: Dispatch<SetStateAction<string>>
     method: string;
     url: string;
-    onClick : () => void
+    sendRequest : () => void
+    saveRequest : () => void
 }
 
-export function MethodUrlSend({ setUrl, setMethod, onClick, method, url }: HeaderProps) {
+export function MethodUrlSend({ setUrl, setMethod, sendRequest, saveRequest, method, url }: HeaderProps) {
     return (
         <>
             <div className='method-url-send'>
@@ -20,7 +21,8 @@ export function MethodUrlSend({ setUrl, setMethod, onClick, method, url }: Heade
                     <input className="url-input" type="text" value={url} onChange={(event) => setUrl(event.target.value)} />
                 </div>
                 <div className='send-area'>
-                    <button className='send-btn' onClick={onClick}>Send</button>
+                    <button className='send-btn' onClick={sendRequest}>Send</button>
+                    <button className='save-btn' onClick={saveRequest}>Save</button>
                 </div>
             </div>
         </>
