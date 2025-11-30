@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import './App.css';
 
@@ -6,10 +6,16 @@ import { Sidebar } from './components/Sidebar/Sidebar';
 import { MethodUrlSend } from './components/MethodUrlSend/MethodUrlSend';
 import { ResponseArea } from './components/ResponseArea/ResponseArea';
 
-import { HeaderEntry, HttpResponse, RequestBody, RequestError } from './types';
+import { HeaderEntry, HttpRequest, HttpResponse, RequestBody, RequestError } from './types';
 import RequestArea from './components/RequestArea/RequestArea';
+import { useRequestFolderStore } from './requestStore';
+import type { RequestResponse } from './types';
+
 
 function App() {
+    const folders = useRequestFolderStore((state) => state.folders)
+    const updateRequest = useRequestFolderStore((state) => state.updateRequest)
+
     const [method, setMethod] = useState<string>("GET");
     const [url, setUrl] = useState<string>("http://localhost:3001/api/user");
 
@@ -18,6 +24,9 @@ function App() {
     const [response, setResponse] = useState<HttpResponse | null>(null);
     const [requestError, setRequestError] = useState<RequestError | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
+
+    const [activeFolder, setActiveFolder] = useState<number>(0)
+    const [activeEntry, setActiveEntry] = useState<number>(0)
 
     // Convert our RequestBody to actual BodyInit for fetch
     const getBodyInit = (): BodyInit | undefined => {
@@ -50,13 +59,53 @@ function App() {
         }
     };
 
-    const getHeadersInit = (): HeadersInit | undefined => {
+    const getHeadersInit = (): Record<string, string> => {
         const headerRecords: Record<string, string> = {}
         headers.forEach(({ key, value }) => {
             headerRecords[key] = value
         })
         return headerRecords
     }
+
+    const getHeaderEntry = (headerRecords : Record<string, string>): HeaderEntry[] => {
+        const header :  HeaderEntry[] = []
+        for ( const [key, value] of Object.entries(headerRecords)) {
+            header.push({
+                key : key,
+                value : value
+            })
+        }
+        return header
+    }
+
+    useEffect(() => {
+        if(activeFolder !== 0 && activeEntry !== 0) {
+            const folder = folders.filter((folder)=> folder.id === activeFolder).at(0)
+            let requestResponse : RequestResponse | undefined = undefined
+            if(folder) {
+                requestResponse = folder.folderEntries.filter((entry) => entry.id === activeEntry).at(0)
+            }
+            if(requestResponse) {
+                const request : HttpRequest | null = requestResponse.httpRequest ? requestResponse.httpRequest : null
+                if(request) {
+                    console.log("request", request)
+                    setMethod(request.method)
+                    setUrl(request.url)
+                    setHeaders(getHeaderEntry(request.headers))
+                    setBody(request.body)
+                }
+                else {
+                    setMethod("")
+                    setUrl("")
+                    setHeaders([])
+                    setBody({ type: 'none' })
+                }
+                
+                const response : HttpResponse | null = requestResponse.httpResponse ? requestResponse.httpResponse : null
+                setResponse(response)
+            }
+        }
+    }, [activeEntry])
 
     const handleSendClick = async () => {
         try {
@@ -86,16 +135,40 @@ function App() {
         }
     }
 
+    const handleSaveClick = () => {
+        if(activeFolder !== 0 && activeEntry !== 0) {
+            const updatedRequestResponse : RequestResponse = {
+                id : activeEntry,
+                name : folders.at(activeEntry)?.folderEntries.at(activeEntry)?.name || "New Request",
+                httpRequest : {
+                    method,
+                    url,
+                    body,
+                    headers : getHeadersInit()
+                },
+                httpResponse : response || undefined
+            }
+            updateRequest(updatedRequestResponse, activeFolder, activeEntry)
+        }
+    }
+
     return (
         <div className='body'>
-            <Sidebar />
+            <Sidebar 
+                activeEntry={activeEntry}
+                activeFolder={activeFolder}
+                setActiveEntry={setActiveEntry}
+                setActiveFolder={setActiveFolder}
+            />
+            
             <div className='main-area'>
                 <MethodUrlSend
                     setMethod={setMethod}
                     setUrl={setUrl}
                     url={url}
                     method={method}
-                    onClick={handleSendClick}
+                    sendRequest={handleSendClick}
+                    saveRequest={handleSaveClick}
                 />
 
                 <RequestArea

@@ -41,11 +41,29 @@
 }
 
 .send-btn {
-    width: 100%;
+    width: 50%;
     /* height: 10vh; */
     /* padding: 20px; */
     margin: 2px;
     color: white;
     background-color: rgb(85, 85, 85);
     border-radius: 10px;
+}
+
+.send-btn:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+.save-btn {
+    width: 50%;
+    /* height: 10vh; */
+    /* padding: 20px; */
+    margin: 2px;
+    color: white;
+    background-color: rgb(85, 85, 85);
+    border-radius: 10px;
+}
+
+.save-btn:hover {
+    background-color: rgb(56, 56, 56);
 }
