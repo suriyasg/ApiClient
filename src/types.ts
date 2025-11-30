@@ -49,3 +49,17 @@ export interface HttpRequest {
   body: RequestBody;
   headers: Record<string, string>;
 }
+
+export interface RequestResponse {
+    id: number;
+    name : string
+    httpRequest? : HttpRequest
+    httpResponse? : HttpResponse
+}
+
+// A folder with list of Requests and respective Responses
+export interface RequestResponseFolder {
+    id : number;
+    name : string;
+    folderEntries : RequestResponse[];
+}
