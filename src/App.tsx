@@ -19,6 +19,9 @@ function App() {
     const [requestError, setRequestError] = useState<RequestError | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
 
+    const [activeFolder, setActiveFolder] = useState<number>(0)
+    const [activeEntry, setActiveEntry] = useState<number>(0)
+
     // Convert our RequestBody to actual BodyInit for fetch
     const getBodyInit = (): BodyInit | undefined => {
         switch (body.type) {
@@ -88,7 +91,13 @@ function App() {
 
     return (
         <div className='body'>
-            <Sidebar />
+            <Sidebar 
+                activeEntry={activeEntry}
+                activeFolder={activeFolder}
+                setActiveEntry={setActiveEntry}
+                setActiveFolder={setActiveFolder}
+            />
+            
             <div className='main-area'>
                 <MethodUrlSend
                     setMethod={setMethod}
