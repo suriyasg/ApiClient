@@ -1,6 +1,7 @@
 .request-area {
     height: 45%;
     background-color:rgb(113, 113, 113);
+    border-bottom: 1px solid white;
 }
 
 .body-header-cookie-selection-area {
@@ -14,7 +15,7 @@
     height: 100%;
     width: 90%;
     margin: 0 2px 0 2px;
-    border: none;
+    border: 1px solid silver;
     border-radius: 5px 5px 0 0;
     /* padding: 10; */
     color: white;
@@ -23,6 +24,7 @@
 
 .active {
     background-color: rgb(113, 113, 113);
+    border-bottom: none ;
 }
 
 .body-header-cookie-area {
@@ -61,13 +63,15 @@
 
 .json-body textarea,
 .text-body textarea {
-    width: 100%;
+    width: 95%;
     height: 200px;
     font-family: 'Monaco', 'Menlo', monospace;
     font-size: 14px;
     padding: 8px;
-    border: 1px solid #ddd;
+    border: 1px dashed #ddd;
     border-radius: 4px;
+    color: white;
+    background-color: black;
 }
 
 .json-body textarea.error {

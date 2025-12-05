@@ -48,10 +48,12 @@
     color: white;
     background-color: rgb(85, 85, 85);
     border-radius: 10px;
+    border: 1px dashed white;
 }
 
 .send-btn:hover {
     background-color: rgb(56, 56, 56);
+    border: 1px solid white;
 }
 
 .save-btn {
@@ -62,8 +64,10 @@
     color: white;
     background-color: rgb(85, 85, 85);
     border-radius: 10px;
+    border: 1px dashed white;
 }
 
 .save-btn:hover {
     background-color: rgb(56, 56, 56);
+    border: 1px solid white;
 }
