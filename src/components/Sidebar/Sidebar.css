@@ -1,23 +1,66 @@
 .side-bar {
     width: 20%;
-    background-color: gray;
+    background-color: rgb(69, 69, 69);
     height: 100%;
     overflow-y:scroll;
+    border-right: 1px solid white;
 }
 
-.folder-list {
+.folder-input-section {
+    margin: 10px;
+    border-bottom: 2px dotted silver;
+}
 
+.new-folder-input {
+    border: none;
+    margin: 5px;
+    padding: 5px;
+    width: 75%;
+}
+
+.new-folder-input:focus {
+    border: none;
+}
+
+.new-folder-btn {
+    border: none;
+    padding: 5px;
+    width: 40px;
+    height: fit-content;
+}
+
+.new-folder-btn:hover {
+    cursor: pointer;
+}
+
+.folder-list-section {
+    margin-top: 10px;
 }
 
 .folder {
     min-height: 50px;
     border-bottom: 1px white solid;
-    background-color: rgb(5, 5, 5);
+    background-color: rgb(120, 120, 120);
     color: white;
 }
 
-.folder-name {
+.folder-name-icon {
     min-height: 40px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.folder-icon {
+    height: 100%;
+    width: 20%;
+    text-align: center;
+}
+
+.folder-name {
+    height: 100%;
+    width: 80%;
+    text-align: start;
 }
 
 .folder-content {
@@ -31,12 +74,62 @@
 .folder-entry {
     overflow-y:visible;
     height: 50px;
-    border-bottom: 1px white solid;
-    background-color: rgb(5, 5, 5);
-    color: white;
+    border-bottom: 1px black solid;
+    background-color: rgb(71, 71, 71);
+    color: rgb(235, 235, 235);
+    display: flex;
+    align-items: center;
 }
 
-.active-sidebar {
+.request-icon{
+    width: 20%;
+    text-align: center;
+}
+
+.request-name{
+    width: 80%;
+    text-align: start;
+}
+
+
+.active-folder {
     background-color: rgb(69, 69, 69);
     color: rgb(255, 255, 255);
-} 
+}
+
+.active-request {
+    background-color: rgb(201, 201, 201);
+    color: rgb(0, 0, 0);
+}
+
+.hidden {
+    display: none;
+}
+
+.request-input-section {
+    border-bottom: 1px solid white;
+}
+
+.new-request-input {
+    border: none;
+    margin: 5px;
+    padding: 7px;
+    width: 75%;
+    background-color: rgb(168, 168, 168);
+}
+
+.new-request-input:focus {
+    border: none;
+    background-color: white;
+    color: black;
+}
+
+.new-request-btn {
+    border: none;
+    padding: 5px;
+    width: 40px;
+    height: fit-content;
+}
+.new-request-btn:hover {
+    cursor: pointer;
+}

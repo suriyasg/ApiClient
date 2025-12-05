@@ -110,6 +110,7 @@ function App() {
     const handleSendClick = async () => {
         try {
             setLoading(true);
+            setRequestError(null);
             let startTime = Date.now();
             let response = await fetch(url, {
                 method: method,
