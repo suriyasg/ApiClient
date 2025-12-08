@@ -47,13 +47,17 @@ export const dummy : RequestResponseFolder[] = [
                 headers : { "content-type" : "application/json" }
             },
             httpResponse : {
-                status: 500,
-                statusText : "Error",
+                status: 200,
+                statusText : "success",
                 headers : { "dummy" : "header 3" },
-                body : { type : "none"},
+                body : { type : "json", data: JSON.stringify({
+                    "id" : "1",
+                    "name" : "Suriya",
+                    "age" : 20
+                })},
                 size : 200,
                 time : 200,
-                ok : false,
+                ok : true,
             }
         },
         {
